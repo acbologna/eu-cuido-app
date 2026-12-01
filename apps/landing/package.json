@@ -1,0 +1,13 @@
+{
+  "name": "@eu-cuido/landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build"
+  },
+  "dependencies": {
+    "@eu-cuido/core": "0.1.0"
+  }
+}
