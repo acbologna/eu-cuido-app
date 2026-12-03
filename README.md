@@ -5,6 +5,8 @@ Protótipo do projeto **EU CUIDO** (MBA FIAP · Empreendedorismo e Inovação / 
 Entregável Parcial 2 (Proposta de Valor e Business Model) e organizado com **[spec-kit](https://github.com/github/spec-kit)**
 (Spec-Driven Development).
 
+**Acesse online:** [landing](https://acbologna.github.io/eu-cuido-app/) · [simulador de conversa](https://acbologna.github.io/eu-cuido-app/simulador/)
+
 | App | Caminho | Para quê |
 |---|---|---|
 | Landing page | `apps/landing` → `/` | Proposta de valor, planos e **cadastro/configuração dos alertas** (pessoa cuidada, rede de apoio, check-in, escalonamento, lembretes, modo pausa). |
@@ -68,5 +70,17 @@ criando `specs/003-...`.
 
 ## Publicação
 
-O workflow `.github/workflows/pages.yml` publica `dist/` no GitHub Pages a cada push na `main`
-(ative em *Settings → Pages → Source: GitHub Actions*). O link fica pronto para o Pitch/P04.
+O app está publicado no GitHub Pages:
+
+- Landing: https://acbologna.github.io/eu-cuido-app/
+- Simulador: https://acbologna.github.io/eu-cuido-app/simulador/
+
+O workflow `.github/workflows/pages.yml` gera o build e publica `dist/` automaticamente a cada push na `main`; não é
+preciso fazer nada manualmente. Também dá para publicar de novo pela aba *Actions → Publicar no GitHub Pages → Run
+workflow*. Acompanhe as execuções em [Actions](https://github.com/acbologna/eu-cuido-app/actions/workflows/pages.yml).
+
+Configuração do repositório (já feita):
+
+- *Settings → Pages → Source*: **GitHub Actions**.
+- Branch padrão: **main**.
+- *Settings → Environments → github-pages*: regra de deploy liberando a branch **main**.
