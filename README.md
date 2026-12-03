@@ -9,7 +9,7 @@ Entregável Parcial 2 (Proposta de Valor e Business Model) e organizado com **[s
 
 | App | Caminho | Para quê |
 |---|---|---|
-| Landing page | `apps/landing` → `/` | Proposta de valor, planos e **cadastro/configuração dos alertas** (pessoa cuidada, rede de apoio, check-in, escalonamento, lembretes, modo pausa). |
+| Landing page | `apps/landing` → `/` | Proposta de valor e planos. Ao escolher um plano abre a página de **cadastro/configuração dos alertas** (`#/cadastro?plano=…`; pessoa cuidada, rede de apoio, check-in, escalonamento, lembretes) e, depois, o painel (`#/painel`, modo pausa, exportar/excluir). |
 | Simulador de conversa | `apps/whatsapp-sim` → `/simulador/` | Interface no estilo WhatsApp para **demonstrações e testes com dados mockados**: as duas pontas da conversa, roteiros prontos, relógio simulado, métricas e log CSV. |
 | Núcleo | `packages/core` | Modelo de dados, validações, persistência e o **motor de check-in e escalonamento** (puro e testado). |
 
@@ -56,6 +56,7 @@ taxa de alarme falso e sugestão de ajuste após dois alarmes falsos seguidos.
 .specify/memory/constitution.md         princípios do projeto
 .specify/templates/                     modelos de spec, plano e tarefas
 specs/001-landing-cadastro-alertas/     spec, plan, research, data-model, contracts, quickstart, tasks
+specs/003-pagina-cadastro/              spec, tasks (cadastro em página própria)
 specs/002-simulador-whatsapp/           spec, plan, data-model, contracts, quickstart, tasks
 ```
 

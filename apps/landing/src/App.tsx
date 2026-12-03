@@ -1,45 +1,43 @@
-import { EMERGENCY, PLANS, clearAccount, demoAccount, emptyAccount, formatPrice, loadAccount, onAccountChange, saveAccount, type Account } from '@eu-cuido/core';
+import { EMERGENCY, PLANS, demoAccount, formatPrice, loadAccount, onAccountChange, parseRoute, routeHash, type Account, type Route } from '@eu-cuido/core';
 import { useEffect, useState } from 'react';
-import { Dashboard } from './components/Dashboard';
 import { RichText } from './components/RichText';
-import { Signup } from './components/Signup';
-
-type Mode = 'signup' | 'dashboard' | 'edit';
+import { AccountPage } from './AccountPage';
 
 export function App() {
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
   const [account, setAccount] = useState<Account | null>(() => loadAccount());
-  const [mode, setMode] = useState<Mode>(() => (loadAccount() ? 'dashboard' : 'signup'));
-  const [wizardKey, setWizardKey] = useState(0);
+  const [notice, setNotice] = useState<string | null>(null);
 
-  useEffect(
-    () =>
-      onAccountChange(() => {
-        const acc = loadAccount();
-        setAccount(acc);
-        if (!acc) setMode('signup');
-      }),
-    [],
-  );
+  useEffect(() => {
+    const sync = () => setRoute(parseRoute(window.location.hash));
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
+  }, []);
 
-  const persist = (acc: Account) => {
-    saveAccount(acc);
-    setAccount(acc);
+  useEffect(() => onAccountChange(() => setAccount(loadAccount())), []);
+
+  // Ao trocar de página (landing <-> cadastro/painel), começa do topo.
+  useEffect(() => {
+    if (route.page !== 'inicio' || !window.location.hash) window.scrollTo({ top: 0 });
+  }, [route.page]);
+
+  const navigate = (to: Route) => {
+    const hash = routeHash(to);
+    if (hash) window.location.hash = hash;
+    else {
+      // Volta à tela inicial sem deixar "#" sobrando na URL (respeita o base path do GitHub Pages).
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+      setRoute(to);
+    }
   };
 
-  const scrollToSignup = () => document.getElementById('cadastro')?.scrollIntoView({ behavior: 'smooth' });
-
-  const loadDemo = () => {
-    persist(demoAccount());
-    setMode('dashboard');
-    scrollToSignup();
-  };
-
-  const remove = () => {
-    if (!window.confirm('Excluir o cadastro e todos os dados deste navegador?')) return;
-    clearAccount();
-    setAccount(null);
-    setMode('signup');
-    setWizardKey((k) => k + 1);
+  const goHome = (message?: string) => {
+    setNotice(message ?? null);
+    navigate({ page: 'inicio' });
   };
 
   return (
@@ -47,6 +45,30 @@ export function App() {
       <div className="proto-banner" role="note">
         Protótipo acadêmico (FIAP · Startup One). Nenhuma mensagem real é enviada e os dados ficam só neste navegador.
       </div>
+      {route.page === 'inicio' ? (
+        <Landing account={account} notice={notice} onDismissNotice={() => setNotice(null)} />
+      ) : (
+        <AccountPage
+          route={route}
+          account={account}
+          onAccountChange={setAccount}
+          onGoHome={goHome}
+          onShowPanel={() => navigate({ page: 'painel' })}
+        />
+      )}
+    </>
+  );
+}
+
+interface LandingProps {
+  account: Account | null;
+  notice: string | null;
+  onDismissNotice: () => void;
+}
+
+function Landing({ account, notice, onDismissNotice }: LandingProps) {
+  return (
+    <>
       <header className="site-header">
         <a href="#top" className="brand">
           <span className="brand-mark" aria-hidden>
@@ -60,10 +82,25 @@ export function App() {
           <a href="#planos">Planos</a>
           <a href="#faq">Dúvidas</a>
         </nav>
-        <a className="btn primary small" href="#cadastro">
+        <a className="btn primary small" href={account ? routeHash({ page: 'painel' }) : '#planos'}>
           {account ? 'Meu painel' : 'Começar'}
         </a>
       </header>
+      {notice && (
+        <div className="notice" role="status">
+          <p>{notice}</p>
+          <span className="notice-actions">
+            {account && (
+              <a className="btn ghost small" href={routeHash({ page: 'painel' })}>
+                Ver meu painel
+              </a>
+            )}
+            <button type="button" className="btn ghost small" onClick={onDismissNotice} aria-label="Fechar aviso">
+              ✕
+            </button>
+          </span>
+        </div>
+      )}
 
       <main id="top">
         <section className="hero">
@@ -75,8 +112,8 @@ export function App() {
               gentileza e, se o silêncio continuar, avisa a rede de apoio em ordem, com contexto. Sem aplicativo novo e sem equipamento.
             </p>
             <div className="hero-cta">
-              <a className="btn primary big" href="#cadastro">
-                Configurar o Eu Cuido
+              <a className="btn primary big" href="#planos">
+                Escolher um plano
               </a>
               <a className="btn ghost big" href="simulador/">
                 Ver a demonstração
@@ -257,37 +294,13 @@ export function App() {
                     <li key={d}>{d}</li>
                   ))}
                 </ul>
-                <a className={`btn ${p.id === 'familia' ? 'primary' : 'ghost'}`} href="#cadastro">
+                <a className={`btn ${p.id === 'familia' ? 'primary' : 'ghost'}`} href={routeHash({ page: 'cadastro', plano: p.id })}>
                   Escolher {p.nome}
                 </a>
               </article>
             ))}
           </div>
           <p className="muted small center">Preços em teste no protótipo. Nenhuma cobrança é realizada.</p>
-        </section>
-
-        <section id="cadastro" className="signup-section">
-          <div className="section-head">
-            <h2>{mode === 'dashboard' && account ? 'Painel' : 'Cadastro e configuração dos alertas'}</h2>
-            {mode === 'signup' && (
-              <button type="button" className="btn ghost small" onClick={loadDemo}>
-                Preencher com dados de exemplo
-              </button>
-            )}
-          </div>
-          {mode === 'dashboard' && account ? (
-            <Dashboard account={account} onChange={persist} onEditProfile={() => setMode('edit')} onDelete={remove} />
-          ) : (
-            <Signup
-              key={mode === 'edit' ? `edit-${account?.id}` : `new-${wizardKey}`}
-              initial={mode === 'edit' && account ? account : emptyAccount()}
-              onCancel={mode === 'edit' ? () => setMode('dashboard') : undefined}
-              onComplete={(acc) => {
-                persist(acc);
-                setMode('dashboard');
-              }}
-            />
-          )}
         </section>
 
         <section id="faq" className="faq">
