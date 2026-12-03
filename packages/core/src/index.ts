@@ -6,3 +6,4 @@ export * from './storage';
 export * from './messages';
 export * from './engine';
 export * from './richText';
+export * from './routes';

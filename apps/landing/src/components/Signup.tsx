@@ -23,11 +23,13 @@ interface Props {
   initial: Account;
   onComplete: (account: Account) => void;
   onCancel?: () => void;
+  /** Texto do botão de saída na primeira etapa. */
+  cancelLabel?: string;
 }
 
 const prefixed = (p: string, e: Errors): Errors => Object.fromEntries(Object.entries(e).map(([k, v]) => [`${p}.${k}`, v]));
 
-export function Signup({ initial, onComplete, onCancel }: Props) {
+export function Signup({ initial, onComplete, onCancel, cancelLabel = 'Cancelar' }: Props) {
   const [acc, setAcc] = useState<Account>(initial);
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Errors>({});
@@ -218,7 +220,7 @@ export function Signup({ initial, onComplete, onCancel }: Props) {
           </button>
         ) : onCancel ? (
           <button type="button" className="btn ghost" onClick={onCancel}>
-            Cancelar
+            {cancelLabel}
           </button>
         ) : (
           <span />
