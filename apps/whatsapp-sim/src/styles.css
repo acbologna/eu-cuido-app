@@ -237,9 +237,7 @@ h2 {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
+  display: block;
   flex-shrink: 0;
 }
 .chat-title {

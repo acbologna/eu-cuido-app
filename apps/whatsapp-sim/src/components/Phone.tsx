@@ -1,6 +1,7 @@
 import type { ChatMessage, QuickReplyAction } from '@eu-cuido/core';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { RichText } from './RichText';
+import icone from '../assets/icone-app.svg';
 
 interface Props {
   /** Dono do celular (ex.: "Celular de Dona Maria"). */
@@ -58,9 +59,7 @@ export function Phone({ owner, title, subtitle, messages, now, onButton, onSend,
           <span className="back" aria-hidden>
             ←
           </span>
-          <span className="chat-avatar" aria-hidden>
-            💚
-          </span>
+          <img src={icone} alt="" aria-hidden className="chat-avatar" />
           <span className="chat-title">
             <strong>
               {title} <span className="verified" title="Conta comercial verificada">✔</span>

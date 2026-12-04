@@ -1,0 +1,6 @@
+Eu Cuido - logo 06, paleta Coral
+Coral (simbolo): #C94F38
+Coral escuro (texto e fundo do icone): #8F3324
+Fundo claro: #FBFAF8
+Branco: #FFFFFF
+Fonte: Manrope ExtraBold (800), Google Fonts

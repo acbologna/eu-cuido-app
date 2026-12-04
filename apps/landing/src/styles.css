@@ -9,6 +9,9 @@
   --primary-ink: #ffffff;
   --primary-soft: #e3f3f1;
   --accent: #e8735a;
+  /* Marca (logo 06, paleta Coral): ver docs/marca/cores.txt */
+  --brand-coral: #c94f38;
+  --brand-ink: #8f3324;
   --danger: #b42318;
   --warn-bg: #fff6e5;
   --warn-line: #f4d29c;
@@ -40,6 +43,7 @@
     --bubble-in: #202c33;
     --bubble-out: #005c4b;
     --danger: #f97066;
+    --brand-ink: #f0a090;
   }
 }
 
@@ -122,10 +126,22 @@ main > section {
   border-bottom: 1px solid var(--line);
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   font-weight: 800;
-  font-size: 1.15rem;
-  color: var(--text);
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--brand-ink);
   text-decoration: none;
+}
+.brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+.footer-mark {
+  vertical-align: -3px;
 }
 .site-header nav {
   display: flex;
@@ -154,9 +170,9 @@ main > section {
   border: 0;
   padding: 0;
   cursor: pointer;
-  font: inherit;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
 }
 .site-header .push-right {
   margin-left: auto;
@@ -308,9 +324,8 @@ main > section {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
+  display: block;
+  flex-shrink: 0;
 }
 .hp-body {
   padding: 14px;
