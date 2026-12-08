@@ -2,8 +2,11 @@ import type { StorageLike } from './storage';
 import { isValidBrMobile, isValidEmail, onlyDigits, toE164, type Errors } from './validation';
 
 /**
- * Plano Business (spec 004): a empresa contratante faz o papel de quem cuida e envia check-ups
- * pelo WhatsApp aos próprios clientes que autorizarem (opt-in individual, princípio III).
+ * Plano Business (specs 004 e 005). A empresa contratante usa o Eu Cuido de duas formas, à sua escolha:
+ * - "direto": a empresa faz o papel de quem cuida e envia check-ups aos próprios clientes que autorizarem;
+ * - "beneficio": a empresa contrata o plano e o disponibiliza, pelos critérios dela, como serviço ou benefício
+ *   a pessoas cuidadoras (clientes, colaboradores, associados), cada uma responsável por 1 ou mais pessoas.
+ * Em ambos, nada é enviado à pessoa cuidada antes do opt-in individual no WhatsApp (princípio III).
  * Preço a combinar: a página de cadastro empresarial coleta dados de contato comercial (CRUD local),
  * sem cobrança nem envio real (princípio VII).
  */
@@ -12,11 +15,11 @@ export const BUSINESS_PLAN = {
   nome: 'Business',
   preco: 'A combinar',
   destaques: [
-    'Sua empresa é a cuidadora: envia check-ups aos clientes',
-    'Só para clientes que autorizarem no WhatsApp',
-    'Vários clientes em um só painel',
-    'Escalonamento para a sua equipe e a família do cliente',
-    'Relatórios de adesão e de alertas',
+    'Ofereça o Eu Cuido como benefício a pessoas cuidadoras, pelos seus critérios',
+    'Cada pessoa cuidadora acompanha 1 ou mais pessoas',
+    'Ou sua empresa envia os check-ups direto aos clientes',
+    'Só começa com o aceite de quem é cuidado no WhatsApp',
+    'Painel de adesão e relatórios para a empresa',
   ],
 } as const;
 
@@ -31,6 +34,22 @@ export const BUSINESS_SEGMENTS: { id: BusinessSegment; rotulo: string }[] = [
   { id: 'outro', rotulo: 'Outro' },
 ];
 
+export type BusinessMode = 'beneficio' | 'direto' | 'ambos';
+
+export const BUSINESS_MODES: { id: BusinessMode; rotulo: string; descricao: string }[] = [
+  {
+    id: 'beneficio',
+    rotulo: 'Oferecer como benefício',
+    descricao: 'A empresa contrata e libera o Eu Cuido para pessoas cuidadoras que ela escolher, cada uma cuidando de 1 ou mais pessoas.',
+  },
+  {
+    id: 'direto',
+    rotulo: 'Cuidar diretamente',
+    descricao: 'A própria empresa é a cuidadora e envia check-ups aos clientes que autorizarem.',
+  },
+  { id: 'ambos', rotulo: 'As duas formas', descricao: 'Benefício para pessoas cuidadoras e acompanhamento direto pela equipe.' },
+];
+
 export const BUSINESS_SIZES = ['Até 50', '51 a 500', '501 a 5.000', 'Mais de 5.000'] as const;
 export type BusinessSize = (typeof BUSINESS_SIZES)[number];
 
@@ -40,8 +59,12 @@ export interface BusinessLead {
   empresa: string;
   cnpj: string;
   segmento: BusinessSegment;
-  /** Quantos clientes a empresa pretende acompanhar. */
+  /** Como a empresa quer usar o plano. */
+  modalidade: BusinessMode;
+  /** Quantas pessoas cuidadas a empresa pretende atender (pelas pessoas cuidadoras ou diretamente). */
   clientesEstimados: BusinessSize;
+  /** Critério da empresa para liberar o plano a pessoas cuidadoras (modalidades "beneficio" e "ambos"). */
+  criterioElegibilidade: string;
   contatoNome: string;
   cargo: string;
   email: string;
@@ -59,7 +82,9 @@ export function emptyBusinessLead(): BusinessLead {
     empresa: '',
     cnpj: '',
     segmento: 'saude',
+    modalidade: 'beneficio',
     clientesEstimados: 'Até 50',
+    criterioElegibilidade: '',
     contatoNome: '',
     cargo: '',
     email: '',
@@ -108,7 +133,9 @@ export function validateBusinessLead(l: BusinessLead): Errors {
   if (l.empresa.trim().length < 2) e.empresa = 'Informe o nome da empresa.';
   if (!isValidCnpj(l.cnpj)) e.cnpj = 'Informe um CNPJ válido, ex.: 11.222.333/0001-81.';
   if (!BUSINESS_SEGMENTS.some((s) => s.id === l.segmento)) e.segmento = 'Escolha o segmento.';
+  if (!BUSINESS_MODES.some((m) => m.id === l.modalidade)) e.modalidade = 'Escolha como a empresa quer usar o plano.';
   if (!BUSINESS_SIZES.includes(l.clientesEstimados)) e.clientesEstimados = 'Escolha uma faixa.';
+  if (l.criterioElegibilidade.length > 500) e.criterioElegibilidade = 'Use até 500 caracteres.';
   if (l.contatoNome.trim().length < 2) e.contatoNome = 'Informe o nome de quem vamos procurar.';
   if (l.cargo.trim().length < 2) e.cargo = 'Informe o cargo.';
   if (!isValidEmail(l.email)) e.email = 'Informe um e-mail válido.';
@@ -132,6 +159,8 @@ function normalizeLead(l: BusinessLead): BusinessLead {
     email: l.email.trim().toLowerCase(),
     telefone: tel || '+' + fixo,
     cidade: l.cidade.trim(),
+    // O critério só faz sentido quando há benefício para pessoas cuidadoras.
+    criterioElegibilidade: l.modalidade === 'direto' ? '' : l.criterioElegibilidade.trim(),
     mensagem: l.mensagem.trim(),
   };
 }
@@ -160,7 +189,7 @@ export function loadBusinessLeads(storage: StorageLike | null = defaultStorage()
   if (!storage) return [];
   try {
     const parsed: unknown = JSON.parse(storage.getItem(BUSINESS_STORAGE_KEY) ?? '[]');
-    return Array.isArray(parsed) ? parsed.filter(isLead) : [];
+    return Array.isArray(parsed) ? parsed.filter(isLead).map((l) => ({ ...emptyBusinessLead(), ...l })) : [];
   } catch {
     return [];
   }

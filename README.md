@@ -59,6 +59,7 @@ specs/001-landing-cadastro-alertas/     spec, plan, research, data-model, contra
 specs/002-simulador-whatsapp/           spec, plan, data-model, contracts, quickstart, tasks
 specs/003-pagina-cadastro/              spec, tasks (cadastro em página própria)
 specs/004-layout-plano-business/       spec, tasks (apresentação, dados oficiais e plano Business)
+specs/005-business-beneficio/          spec, tasks (Business como benefício para pessoas cuidadoras)
 ```
 
 Para usar os comandos `/speckit.*` no seu agente, instale o CLI e inicialize no repositório (mantém os arquivos acima):

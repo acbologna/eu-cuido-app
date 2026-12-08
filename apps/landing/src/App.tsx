@@ -314,7 +314,7 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
 
         <section id="planos" className="plans">
           <h2>Planos</h2>
-          <p className="center muted">Para famílias, por pessoa cuidada. Para empresas que cuidam dos próprios clientes, o plano Business.</p>
+          <p className="center muted">Para famílias, por pessoa cuidada. Para empresas que querem oferecer o Eu Cuido a quem cuida, o plano Business.</p>
           <div className="plan-grid">
             {PLANS.map((p) => (
               <article key={p.id} className={`plan ${p.id === 'familia' ? 'is-featured' : ''}`}>
