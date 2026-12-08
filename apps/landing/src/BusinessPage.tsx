@@ -1,4 +1,5 @@
 import {
+  BUSINESS_MODES,
   BUSINESS_PLAN,
   BUSINESS_SEGMENTS,
   BUSINESS_SIZES,
@@ -10,6 +11,7 @@ import {
   loadBusinessLeads,
   saveBusinessLead,
   type BusinessLead,
+  type BusinessMode,
   type BusinessSegment,
   type BusinessSize,
   type Errors,
@@ -39,10 +41,12 @@ function phoneForDisplay(e164: string): string {
 }
 
 const segmentLabel = (id: BusinessSegment) => BUSINESS_SEGMENTS.find((s) => s.id === id)?.rotulo ?? id;
+const modeLabel = (id: BusinessMode) => BUSINESS_MODES.find((m) => m.id === id)?.rotulo ?? id;
 
 /**
  * Plano Business: apresentação para empresas e cadastro de contato comercial (CRUD local).
- * O público é a empresa contratante, que faz o papel de quem cuida dos próprios clientes.
+ * O público é a empresa contratante: ela oferece o Eu Cuido como benefício a pessoas cuidadoras, pelos critérios
+ * dela, e/ou cuida diretamente dos próprios clientes.
  */
 export function BusinessPage({ onGoHome }: Props) {
   const [leads, setLeads] = useState<BusinessLead[]>(() => loadBusinessLeads());
@@ -109,10 +113,11 @@ export function BusinessPage({ onGoHome }: Props) {
       <main>
         <section className="business-hero">
           <p className="eyebrow">Plano {BUSINESS_PLAN.nome} · preço a combinar</p>
-          <h1 className="page-title">Sua empresa cuidando de perto de quem mora sozinho.</h1>
+          <h1 className="page-title">Ofereça o Eu Cuido a quem cuida, como serviço ou benefício da sua empresa.</h1>
           <p className="lead">
-            No plano Business, quem cuida é a empresa contratante. Clínicas, operadoras de saúde, agências de cuidadores, residenciais e áreas de RH enviam
-            check-ups pelo WhatsApp diretamente aos clientes que autorizarem, e a sua equipe recebe o alerta quando alguém não responde.
+            No plano Business, a empresa contrata o Eu Cuido e decide, pelos próprios critérios, quem recebe o serviço: clientes, beneficiários,
+            colaboradores ou associados que cuidam de 1 ou mais pessoas que moram sozinhas. Se preferir, a própria empresa faz o papel de cuidadora e envia os
+            check-ups direto aos clientes que autorizarem.
           </p>
           <button type="button" className="btn primary big" onClick={scrollToForm}>
             Quero conversar com a equipe
@@ -120,29 +125,38 @@ export function BusinessPage({ onGoHome }: Props) {
         </section>
 
         <section className="business-how" aria-labelledby="bh-title">
-          <h2 id="bh-title">Como funciona para empresas</h2>
-          <ol className="steps">
-            <li>
-              <span className="step-icon">🏢</span>
-              <h3>A empresa é a cuidadora</h3>
-              <p>Sua equipe define horários, tolerância e quem é avisado: um plantão, o profissional responsável e, se o cliente quiser, a família.</p>
-            </li>
-            <li>
-              <span className="step-icon">✅</span>
-              <h3>O cliente autoriza</h3>
-              <p>Cada cliente recebe um convite no WhatsApp, vê quem pode ser avisado e só passa a receber os check-ups se aceitar. Pode escrever PARAR quando quiser.</p>
-            </li>
-            <li>
-              <span className="step-icon">💬</span>
-              <h3>Check-ups em escala</h3>
-              <p>Os check-ups saem com o nome da sua empresa, para todos os clientes que aceitaram, com respostas de um toque.</p>
-            </li>
-            <li>
-              <span className="step-icon">📈</span>
-              <h3>Painel e relatórios</h3>
-              <p>Adesão, respostas, alertas e tempo até a primeira confirmação humana, por cliente e por equipe.</p>
-            </li>
-          </ol>
+          <h2 id="bh-title">Duas formas de usar, à escolha da empresa</h2>
+          <div className="mode-grid">
+            <article className="mode-card">
+              <span className="feature-emoji" aria-hidden>
+                🎁
+              </span>
+              <h3>Como benefício para pessoas cuidadoras</h3>
+              <ol>
+                <li>A empresa contrata o plano e define quem tem direito, pelos critérios dela (por exemplo, clientes de um plano, colaboradores ou associados).</li>
+                <li>Cada pessoa cuidadora liberada faz o próprio cadastro e acompanha 1 ou mais pessoas, com a rede de apoio e as regras de alerta dela.</li>
+                <li>Os alertas vão para a pessoa cuidadora e a rede de apoio dela. A empresa vê adesão e uso, sem acesso às conversas.</li>
+              </ol>
+            </article>
+            <article className="mode-card">
+              <span className="feature-emoji" aria-hidden>
+                🏢
+              </span>
+              <h3>A empresa como cuidadora</h3>
+              <ol>
+                <li>Sua equipe define horários, tolerância e quem é avisado: um plantão, o profissional responsável e, se o cliente quiser, a família.</li>
+                <li>Os check-ups saem com o nome da sua empresa para os clientes que aceitaram, com respostas de um toque.</li>
+                <li>O painel mostra adesão, respostas, alertas e tempo até a primeira confirmação humana.</li>
+              </ol>
+            </article>
+          </div>
+          <div className="scope-note" role="note">
+            <h3>Nas duas formas, quem é cuidado decide</h3>
+            <p>
+              Cada pessoa cuidada recebe um convite no WhatsApp, vê quem pode ser avisado e só começa se aceitar. Pode escrever PARAR quando quiser. A empresa não
+              ativa o serviço por ela.
+            </p>
+          </div>
           <p className="muted small center">
             Como nos planos para famílias, o Eu Cuido não atende emergência: em situação crítica, a orientação é ligar {EMERGENCY.samu} (SAMU) ou{' '}
             {EMERGENCY.bombeiros} (Bombeiros).
@@ -152,7 +166,7 @@ export function BusinessPage({ onGoHome }: Props) {
         <section id="form-empresa" className="business-form-section" aria-labelledby="bf-title">
           <h2 id="bf-title">{editing ? `Editar dados de ${form.empresa || 'empresa'}` : 'Cadastro empresarial'}</h2>
           <p className="muted">
-            Conte sobre a sua empresa e quem devemos procurar. O preço é combinado de acordo com o número de clientes e o tipo de acompanhamento.
+            Conte sobre a sua empresa e quem devemos procurar. O preço é combinado de acordo com a forma de uso e o número de pessoas atendidas.
           </p>
 
           {status && (
@@ -191,7 +205,7 @@ export function BusinessPage({ onGoHome }: Props) {
                   </select>
                 </div>
                 <div className="field">
-                  <label htmlFor="b-clientes">Quantos clientes pretende acompanhar</label>
+                  <label htmlFor="b-clientes">Quantas pessoas cuidadas pretende atender</label>
                   <select id="b-clientes" value={form.clientesEstimados} onChange={(e) => set({ clientesEstimados: e.target.value as BusinessSize })}>
                     {BUSINESS_SIZES.map((s) => (
                       <option key={s} value={s}>
@@ -202,6 +216,37 @@ export function BusinessPage({ onGoHome }: Props) {
                 </div>
               </div>
               <Field id="b-cidade" label="Cidade / UF (opcional)" value={form.cidade} onChange={(v) => set({ cidade: v })} autoComplete="address-level2" />
+            </fieldset>
+
+            <fieldset>
+              <legend>Como a empresa quer usar o Eu Cuido</legend>
+              <div className="profile-picker" role="radiogroup" aria-label="Forma de uso">
+                {BUSINESS_MODES.map((m) => (
+                  <label key={m.id} className={`profile ${form.modalidade === m.id ? 'is-active' : ''}`}>
+                    <input type="radio" name="b-modalidade" className="sr-only" checked={form.modalidade === m.id} onChange={() => set({ modalidade: m.id })} />
+                    <strong>{m.rotulo}</strong>
+                    <span className="muted small">{m.descricao}</span>
+                  </label>
+                ))}
+              </div>
+              {form.modalidade !== 'direto' && (
+                <div className={`field ${errors.criterioElegibilidade ? 'has-error' : ''}`}>
+                  <label htmlFor="b-criterio">Quem terá direito ao benefício? (opcional)</label>
+                  <textarea
+                    id="b-criterio"
+                    rows={3}
+                    maxLength={500}
+                    value={form.criterioElegibilidade}
+                    onChange={(e) => set({ criterioElegibilidade: e.target.value })}
+                    placeholder="Ex.: clientes do plano Sênior que cuidam de um familiar de 60+ morando sozinho, até 3 pessoas cada."
+                  />
+                  {errors.criterioElegibilidade ? (
+                    <span className="field-error">{errors.criterioElegibilidade}</span>
+                  ) : (
+                    <span className="field-hint">O critério é da empresa. Cada pessoa cuidadora liberada pode acompanhar 1 ou mais pessoas.</span>
+                  )}
+                </div>
+              )}
             </fieldset>
 
             <fieldset>
@@ -240,8 +285,8 @@ export function BusinessPage({ onGoHome }: Props) {
             <label className={`switch-row consent ${errors.consentimentoLGPD ? 'has-error' : ''}`}>
               <input type="checkbox" checked={form.consentimentoLGPD} onChange={(e) => set({ consentimentoLGPD: e.target.checked })} />
               <span>
-                Autorizo o Eu Cuido a usar estes dados para contato comercial sobre o plano Business (LGPD). Entendo que os check-ups só serão enviados aos clientes
-                que derem consentimento individual no WhatsApp.
+                Autorizo o Eu Cuido a usar estes dados para contato comercial sobre o plano Business (LGPD). Entendo que os check-ups só serão enviados a
+                pessoas que derem consentimento individual no WhatsApp.
               </span>
             </label>
             {errors.consentimentoLGPD && (
@@ -278,8 +323,9 @@ export function BusinessPage({ onGoHome }: Props) {
                   <div className="lead-main">
                     <strong>{l.empresa}</strong>
                     <span className="muted small">
-                      CNPJ {l.cnpj} · {segmentLabel(l.segmento)} · {l.clientesEstimados} clientes
+                      CNPJ {l.cnpj} · {segmentLabel(l.segmento)} · {modeLabel(l.modalidade)} · {l.clientesEstimados} pessoas cuidadas
                     </span>
+                    {l.criterioElegibilidade && <span className="muted small">Critério: {l.criterioElegibilidade}</span>}
                     <span className="small">
                       {l.contatoNome} ({l.cargo}) · {l.email} · {phoneForDisplay(l.telefone)}
                     </span>

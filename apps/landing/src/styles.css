@@ -1181,3 +1181,47 @@ main > section.business-leads {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.mode-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.mode-card h3 {
+  font-size: 1.05rem;
+  margin-top: 8px;
+}
+.mode-card ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.profile-picker .profile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.profile-picker .profile:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.business-how .scope-note {
+  margin-bottom: 16px;
+}
+.business-form-section .profile-picker {
+  margin-bottom: 14px;
+}
+
+.plan-summary {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+}

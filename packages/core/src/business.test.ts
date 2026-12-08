@@ -83,6 +83,24 @@ describe('CRUD local das solicitações', () => {
     expect(loadBusinessLeads(storage)).toEqual([]);
   });
 
+  it('modalidade benefício guarda o critério; modalidade direta descarta', () => {
+    const storage = memStorage();
+    const criterio = 'Clientes do plano Sênior com familiar de 60+ morando sozinho';
+    const beneficio = saveBusinessLead({ ...validLead(), modalidade: 'beneficio', criterioElegibilidade: ` ${criterio} ` }, { storage, newId: () => 'a' });
+    expect(beneficio.ok && beneficio.lead.criterioElegibilidade).toBe(criterio);
+    const direto = saveBusinessLead({ ...validLead(), modalidade: 'direto', criterioElegibilidade: criterio }, { storage, newId: () => 'b' });
+    expect(direto.ok && direto.lead.criterioElegibilidade).toBe('');
+    expect(validateBusinessLead({ ...validLead(), modalidade: 'x' as never }).modalidade).toBeDefined();
+  });
+
+  it('completa campos novos em solicitações salvas antes da modalidade', () => {
+    const storage = memStorage();
+    storage.setItem('eu-cuido:business-leads:v1', JSON.stringify([{ id: 'old', empresa: 'Antiga', email: 'a@b.com' }]));
+    const [old] = loadBusinessLeads(storage);
+    expect(old.modalidade).toBe('beneficio');
+    expect(old.criterioElegibilidade).toBe('');
+  });
+
   it('não salva cadastro inválido e ignora lixo no armazenamento', () => {
     const storage = memStorage();
     const r = saveBusinessLead({ ...validLead(), consentimentoLGPD: false }, { storage });
