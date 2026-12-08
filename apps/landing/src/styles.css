@@ -1236,7 +1236,17 @@ main > section.business-leads {
   display: inline-block;
   flex-shrink: 0;
 }
+.site-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
 .footer-logo {
-  vertical-align: -4px;
-  margin-right: 2px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@media (max-width: 720px) {
+  .brand-logo {
+    width: 52px;
+    height: auto;
+  }
 }

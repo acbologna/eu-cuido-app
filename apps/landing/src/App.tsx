@@ -75,8 +75,7 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
     <>
       <header className="site-header">
         <a href="#top" className="brand">
-          <Logo size={34} className="brand-logo" />
-          Eu Cuido
+          <Logo size={64} className="brand-logo" alt="Eu Cuido" />
         </a>
         <nav aria-label="Principal">
           <a href="#como-funciona">Como funciona</a>
@@ -394,7 +393,7 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
 
       <footer className="site-footer">
         <p>
-          <Logo size={20} className="footer-logo" /> Eu Cuido · Protótipo acadêmico, MBA FIAP · <a href="simulador/">Simulador de conversa</a>
+          <Logo size={48} className="footer-logo" alt="Eu Cuido" /> Protótipo acadêmico, MBA FIAP · <a href="simulador/">Simulador de conversa</a>
         </p>
       </footer>
     </>

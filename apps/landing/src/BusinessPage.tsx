@@ -101,8 +101,7 @@ export function BusinessPage({ onGoHome }: Props) {
     <>
       <header className="site-header">
         <button type="button" className="brand brand-button" onClick={onGoHome}>
-          <Logo size={34} className="brand-logo" />
-          Eu Cuido <span className="brand-tag">Business</span>
+          <Logo size={64} className="brand-logo" alt="Eu Cuido" /> <span className="brand-tag">Business</span>
         </button>
         <button type="button" className="btn ghost small push-right" onClick={onGoHome}>
           ← Voltar ao início
@@ -350,7 +349,7 @@ export function BusinessPage({ onGoHome }: Props) {
 
       <footer className="site-footer">
         <p>
-          <Logo size={20} className="footer-logo" /> Eu Cuido · Protótipo acadêmico, MBA FIAP</p>
+          <Logo size={48} className="footer-logo" alt="Eu Cuido" /> Protótipo acadêmico, MBA FIAP</p>
       </footer>
     </>
   );

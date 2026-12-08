@@ -57,8 +57,7 @@ export function AccountPage({ route, account, onAccountChange, onGoHome, onShowP
     <>
       <header className="site-header">
         <button type="button" className="brand brand-button" onClick={leave}>
-          <Logo size={34} className="brand-logo" />
-          Eu Cuido
+          <Logo size={64} className="brand-logo" alt="Eu Cuido" />
         </button>
         <button type="button" className="btn ghost small push-right" onClick={leave}>
           ← Voltar ao início
@@ -102,7 +101,7 @@ export function AccountPage({ route, account, onAccountChange, onGoHome, onShowP
 
       <footer className="site-footer">
         <p>
-          <Logo size={20} className="footer-logo" /> Eu Cuido · Protótipo acadêmico, MBA FIAP</p>
+          <Logo size={48} className="footer-logo" alt="Eu Cuido" /> Protótipo acadêmico, MBA FIAP</p>
       </footer>
     </>
   );
