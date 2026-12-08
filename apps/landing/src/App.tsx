@@ -1,7 +1,8 @@
-import { EMERGENCY, PLANS, demoAccount, formatPrice, loadAccount, onAccountChange, parseRoute, routeHash, type Account, type Route } from '@eu-cuido/core';
+import { BUSINESS_PLAN, EMERGENCY, PLANS, demoAccount, formatPrice, loadAccount, onAccountChange, parseRoute, routeHash, type Account, type Route } from '@eu-cuido/core';
 import { useEffect, useState } from 'react';
 import { RichText } from './components/RichText';
 import { AccountPage } from './AccountPage';
+import { BusinessPage } from './BusinessPage';
 
 export function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
@@ -47,6 +48,8 @@ export function App() {
       </div>
       {route.page === 'inicio' ? (
         <Landing account={account} notice={notice} onDismissNotice={() => setNotice(null)} />
+      ) : route.page === 'empresas' ? (
+        <BusinessPage onGoHome={() => goHome()} />
       ) : (
         <AccountPage
           route={route}
@@ -80,11 +83,14 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
           <a href="#como-funciona">Como funciona</a>
           <a href="#diferenciais">Diferenciais</a>
           <a href="#planos">Planos</a>
+          <a href={routeHash({ page: 'empresas' })}>Para empresas</a>
           <a href="#faq">Dúvidas</a>
         </nav>
-        <a className="btn primary small" href={account ? routeHash({ page: 'painel' }) : '#planos'}>
-          {account ? 'Meu painel' : 'Começar'}
-        </a>
+        {account && (
+          <a className="btn primary small" href={routeHash({ page: 'painel' })}>
+            Meu painel
+          </a>
+        )}
       </header>
       {notice && (
         <div className="notice" role="status">
@@ -124,27 +130,64 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
           <HeroPhone />
         </section>
 
-        <section className="evidence" aria-labelledby="ev-title">
-          <h2 id="ev-title">O que ouvimos de quem cuida</h2>
-          <div className="stat-grid">
-            <article>
-              <p className="stat">19 de 26</p>
-              <p>já tiveram medo de que algo tivesse acontecido porque o familiar ficou sem responder.</p>
-            </article>
-            <article>
-              <p className="stat">9 de 26</p>
-              <p>já demoraram a descobrir que o familiar precisava de ajuda.</p>
-            </article>
-            <article>
-              <p className="stat">21 de 26</p>
-              <p>já usam o WhatsApp para saber se o familiar está bem. O canal já existe; falta a regra.</p>
-            </article>
-            <article>
-              <p className="stat">22 de 26</p>
-              <p>querem ser avisados quando o familiar pede ajuda; 19 de 26 valorizam a confirmação diária.</p>
-            </article>
+        <section id="o-que-faz" className="presentation" aria-labelledby="pres-title">
+          <h2 id="pres-title">O que o Eu Cuido faz por vocês</h2>
+          <p className="center muted section-lead">
+            Um serviço de cuidado à distância que funciona dentro do WhatsApp. Ele cuida da rotina de perguntar se está tudo bem e organiza quem deve agir quando
+            a resposta não vem, para que ninguém dependa de lembrar de olhar o celular.
+          </p>
+          <div className="feature-grid">
+            {FUNCOES.map((f) => (
+              <article key={f.titulo}>
+                <span className="feature-emoji" aria-hidden>
+                  {f.emoji}
+                </span>
+                <h3>{f.titulo}</h3>
+                <p>{f.texto}</p>
+              </article>
+            ))}
           </div>
-          <p className="muted small center">Pesquisa exploratória com 26 pessoas de apoio, agosto/2026. Amostra pequena, por isso mostramos "n de N".</p>
+
+          <div className="advantages">
+            <h3>Principais vantagens</h3>
+            <ul className="advantage-list">
+              {VANTAGENS.map((v) => (
+                <li key={v.titulo}>
+                  <strong>{v.titulo}</strong> {v.texto}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="scope-note" role="note">
+            <h3>Um apoio, com limites claros</h3>
+            <p>
+              O Eu Cuido organiza o contato e o aviso à rede de apoio. Ele não diagnostica, não substitui o contato humano, não garante prevenção e não atende
+              emergência. Também não avisa ninguém sem o consentimento da pessoa cuidada e sem regras combinadas no cadastro. Em situação crítica, a orientação é
+              ligar <strong>{EMERGENCY.samu}</strong> (SAMU) ou <strong>{EMERGENCY.bombeiros}</strong> (Bombeiros).
+            </p>
+          </div>
+        </section>
+
+        <section className="evidence" aria-labelledby="ev-title">
+          <h2 id="ev-title">Por que isso importa: os números oficiais</h2>
+          <div className="stat-grid">
+            {DADOS_OFICIAIS.map((d) => (
+              <article key={d.valor}>
+                <p className="stat">{d.valor}</p>
+                <p>{d.texto}</p>
+                <p className="stat-source">
+                  Fonte:{' '}
+                  <a href={d.url} target="_blank" rel="noreferrer">
+                    {d.fonte}
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
+          <p className="muted small center">
+            Mais gente vivendo mais e sozinha, com risco real de queda: é nesse intervalo, entre o acontecido e alguém perceber, que o Eu Cuido atua.
+          </p>
         </section>
 
         <section id="como-funciona" className="how">
@@ -269,17 +312,9 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
           </div>
         </section>
 
-        <section className="limits">
-          <h2>O que o Eu Cuido não faz</h2>
-          <p>
-            Não diagnostica, não substitui contato humano, não garante prevenção, não atende emergência e não aciona terceiros sem consentimento e regras claras.
-            Em situação crítica, orientamos ligar <strong>{EMERGENCY.samu}</strong> (SAMU) ou <strong>{EMERGENCY.bombeiros}</strong> (Bombeiros).
-          </p>
-        </section>
-
         <section id="planos" className="plans">
           <h2>Planos</h2>
-          <p className="center muted">Assinatura mensal por pessoa cuidada.</p>
+          <p className="center muted">Para famílias, por pessoa cuidada. Para empresas que cuidam dos próprios clientes, o plano Business.</p>
           <div className="plan-grid">
             {PLANS.map((p) => (
               <article key={p.id} className={`plan ${p.id === 'familia' ? 'is-featured' : ''}`}>
@@ -299,8 +334,23 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
                 </a>
               </article>
             ))}
+            <article className="plan is-business">
+              <span className="badge business">Para empresas</span>
+              <h3>{BUSINESS_PLAN.nome}</h3>
+              <p className="price">{BUSINESS_PLAN.preco}</p>
+              <ul>
+                {BUSINESS_PLAN.destaques.map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+              <a className="btn ghost" href={routeHash({ page: 'empresas' })}>
+                Falar com a equipe
+              </a>
+            </article>
           </div>
-          <p className="muted small center">Preços em teste no protótipo. Nenhuma cobrança é realizada.</p>
+          <p className="muted small center">
+            Planos individuais: assinatura mensal por pessoa cuidada, com preços em teste no protótipo. Nenhuma cobrança é realizada.
+          </p>
         </section>
 
         <section id="faq" className="faq">
@@ -339,6 +389,75 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
     </>
   );
 }
+
+const FUNCOES = [
+  {
+    emoji: '💬',
+    titulo: 'Check-in diário pelo WhatsApp',
+    texto: 'No horário combinado, uma mensagem gentil pergunta se está tudo bem. A resposta é um toque: "Estou bem" ou "Preciso de ajuda".',
+  },
+  {
+    emoji: '🔔',
+    titulo: 'Alerta em ordem para a rede de apoio',
+    texto: 'Sem resposta, vem um lembrete. Se o silêncio continuar, o contato principal é avisado com contexto, depois o próximo, até alguém confirmar.',
+  },
+  {
+    emoji: '🆘',
+    titulo: 'Pedido de ajuda a qualquer hora',
+    texto: 'Basta escrever AJUDA. A rede recebe na hora, com orientação para ligar 192 ou 193 se for grave.',
+  },
+  {
+    emoji: '💊',
+    titulo: 'Lembretes de remédio e consulta',
+    texto: 'Avisos simples nos horários que você cadastrar, para apoiar a rotina sem complicar.',
+  },
+  {
+    emoji: '📊',
+    titulo: 'Painel e relatório para a família',
+    texto: 'Histórico de respostas, resumo diário e relatório semanal com quantos alertas houve e quantos foram falsos.',
+  },
+  {
+    emoji: '⏸️',
+    titulo: 'Pausa e ajustes quando precisar',
+    texto: 'Viagem ou internação? Pause os check-ins. Horário e tolerância se ajustam ao ritmo de cada pessoa.',
+  },
+];
+
+const VANTAGENS = [
+  { titulo: 'Sem aplicativo novo e sem equipamento.', texto: 'Funciona no WhatsApp que a pessoa já usa, sem relógio, câmera ou botão.' },
+  { titulo: 'O silêncio vira ação.', texto: 'Ninguém precisa lembrar de olhar o grupo da família: a regra de quem avisar, e quando, já está combinada.' },
+  { titulo: 'Respeita a autonomia.', texto: 'Só começa depois que a pessoa cuidada aceita, ela vê quem pode ser avisado e pode escrever PARAR quando quiser.' },
+  { titulo: 'Feito para não virar alarme falso.', texto: 'Tolerância configurável, resposta tardia que cancela o alerta e incidente encerrado com registro.' },
+  { titulo: 'Assinatura mensal simples.', texto: 'Sem compra de equipamento nem instalação, e com planos para famílias e para empresas.' },
+];
+
+/** Dados públicos sobre envelhecimento, moradia sozinha e quedas (consultados em dezembro/2026). */
+const DADOS_OFICIAIS = [
+  {
+    valor: '32,1 milhões',
+    texto: 'de brasileiros têm 60 anos ou mais, 15,8% da população.',
+    fonte: 'IBGE, Censo 2022 (via Agência Gov/MDHC)',
+    url: 'https://agenciagov.ebc.com.br/noticias/202310/brasileiros-com-60-anos-ou-mais-superam-32-milhoes-de-pessoas-mdhc-reforca-importancia-do-cuidado-e-respeito-com-essa-faixa-etaria',
+  },
+  {
+    valor: '5,7 milhões',
+    texto: 'de pessoas com 60 anos ou mais moram sozinhas no Brasil. Elas são o maior grupo entre quem vive só.',
+    fonte: 'IBGE, Censo 2022, divulgado em out/2024',
+    url: 'https://istoe.com.br/mais-idosos-vivem-sozinhos-no-brasil-revela-censo-do-ibge',
+  },
+  {
+    valor: '20,9%',
+    texto: 'das pessoas com 60 anos ou mais caíram pelo menos uma vez no último ano; 39% delas caíram mais de uma vez.',
+    fonte: 'ELSI-Brasil, Ministério da Saúde/Fiocruz (via Agência Gov)',
+    url: 'https://agenciagov.ebc.com.br/noticias/202606/saude-lanca-cartilha-de-prevencao-de-quedas-em-pessoas-idosas',
+  },
+  {
+    valor: '9.592',
+    texto: 'mortes de idosos por quedas em 2022, quase o dobro das 4.816 registradas em 2013.',
+    fonte: 'Ministério da Saúde (via BBC/Correio Braziliense)',
+    url: 'https://www.correiobraziliense.com.br/mundo/2024/01/6778654-por-que-mortes-de-idosos-por-quedas-quase-dobraram-em-10-anos-no-brasil.html',
+  },
+];
 
 function HeroPhone() {
   const nome = demoAccount().pessoa.apelido;

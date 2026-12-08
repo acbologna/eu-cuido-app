@@ -58,6 +58,7 @@ taxa de alarme falso e sugestão de ajuste após dois alarmes falsos seguidos.
 specs/001-landing-cadastro-alertas/     spec, plan, research, data-model, contracts, quickstart, tasks
 specs/002-simulador-whatsapp/           spec, plan, data-model, contracts, quickstart, tasks
 specs/003-pagina-cadastro/              spec, tasks (cadastro em página própria)
+specs/004-layout-plano-business/         spec, tasks (apresentação, dados oficiais e plano Business)
 ```
 
 Para usar os comandos `/speckit.*` no seu agente, instale o CLI e inicialize no repositório (mantém os arquivos acima):

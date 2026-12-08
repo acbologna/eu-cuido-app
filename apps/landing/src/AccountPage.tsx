@@ -4,7 +4,7 @@ import { Dashboard } from './components/Dashboard';
 import { Signup } from './components/Signup';
 
 interface Props {
-  route: Exclude<Route, { page: 'inicio' }>;
+  route: Extract<Route, { page: 'cadastro' } | { page: 'painel' }>;
   account: Account | null;
   onAccountChange: (account: Account | null) => void;
   /** Volta à tela inicial, opcionalmente com um aviso no topo. */
