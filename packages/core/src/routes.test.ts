@@ -18,7 +18,8 @@ describe('rotas da landing', () => {
 
   it('painel e ida e volta entre rota e hash', () => {
     expect(parseRoute('#/painel')).toEqual({ page: 'painel' });
-    for (const r of [{ page: 'inicio' }, { page: 'cadastro' }, { page: 'cadastro', plano: 'familia' }, { page: 'painel' }] as const) {
+    expect(parseRoute('#/empresas')).toEqual({ page: 'empresas' });
+    for (const r of [{ page: 'inicio' }, { page: 'cadastro' }, { page: 'cadastro', plano: 'familia' }, { page: 'painel' }, { page: 'empresas' }] as const) {
       expect(parseRoute(routeHash(r))).toEqual(r);
     }
   });
