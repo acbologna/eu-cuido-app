@@ -1220,3 +1220,8 @@ main > section.business-leads {
 .business-form-section .profile-picker {
   margin-bottom: 14px;
 }
+
+.plan-summary {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+}

@@ -314,7 +314,10 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
 
         <section id="planos" className="plans">
           <h2>Planos</h2>
-          <p className="center muted">Para famílias, por pessoa cuidada. Para empresas que querem oferecer o Eu Cuido a quem cuida, o plano Business.</p>
+          <p className="center muted">
+            Para famílias, assinatura por pessoa cuidada. Para empresas, o plano Business: a empresa contrata e oferece o Eu Cuido aos clientes como serviço ou
+            benefício, liberando pessoas cuidadoras que acompanham 1 ou mais pessoas.
+          </p>
           <div className="plan-grid">
             {PLANS.map((p) => (
               <article key={p.id} className={`plan ${p.id === 'familia' ? 'is-featured' : ''}`}>
@@ -338,13 +341,14 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
               <span className="badge business">Para empresas</span>
               <h3>{BUSINESS_PLAN.nome}</h3>
               <p className="price">{BUSINESS_PLAN.preco}</p>
+              <p className="plan-summary">{BUSINESS_PLAN.resumo}</p>
               <ul>
                 {BUSINESS_PLAN.destaques.map((d) => (
                   <li key={d}>{d}</li>
                 ))}
               </ul>
               <a className="btn ghost" href={routeHash({ page: 'empresas' })}>
-                Falar com a equipe
+                Conhecer o Business
               </a>
             </article>
           </div>
@@ -373,6 +377,14 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
           <details>
             <summary>E se outra pessoa responder pelo celular dela?</summary>
             <p>É um risco real que estamos testando. As perguntas variam a cada dia, e a pessoa de apoio vê o histórico de respostas.</p>
+          </details>
+          <details>
+            <summary>Minha empresa pode oferecer o Eu Cuido aos clientes?</summary>
+            <p>
+              Sim, pelo plano Business, com preço a combinar. A empresa contrata e libera o serviço, pelos critérios dela, para pessoas cuidadoras que acompanham
+              1 ou mais pessoas, como benefício aos clientes. Ou a própria equipe envia os check-ups. Em qualquer caso, quem é cuidado só entra se aceitar no
+              WhatsApp. <a href={routeHash({ page: 'empresas' })}>Conheça o plano Business</a>.
+            </p>
           </details>
           <details>
             <summary>Como meus dados são tratados?</summary>
@@ -428,7 +440,7 @@ const VANTAGENS = [
   { titulo: 'O silêncio vira ação.', texto: 'Ninguém precisa lembrar de olhar o grupo da família: a regra de quem avisar, e quando, já está combinada.' },
   { titulo: 'Respeita a autonomia.', texto: 'Só começa depois que a pessoa cuidada aceita, ela vê quem pode ser avisado e pode escrever PARAR quando quiser.' },
   { titulo: 'Feito para não virar alarme falso.', texto: 'Tolerância configurável, resposta tardia que cancela o alerta e incidente encerrado com registro.' },
-  { titulo: 'Assinatura mensal simples.', texto: 'Sem compra de equipamento nem instalação, e com planos para famílias e para empresas.' },
+  { titulo: 'Assinatura mensal simples.', texto: 'Sem compra de equipamento nem instalação. Empresas também podem oferecer o serviço aos clientes como benefício.' },
 ];
 
 /** Dados públicos sobre envelhecimento, moradia sozinha e quedas (consultados em dezembro/2026). */

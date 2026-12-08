@@ -14,11 +14,12 @@ import { isValidBrMobile, isValidEmail, onlyDigits, toE164, type Errors } from '
 export const BUSINESS_PLAN = {
   nome: 'Business',
   preco: 'A combinar',
+  resumo: 'Sua empresa contrata e oferece o Eu Cuido aos seus clientes como serviço ou benefício.',
   destaques: [
-    'Ofereça o Eu Cuido como benefício a pessoas cuidadoras, pelos seus critérios',
+    'Você define, pelos seus critérios, quem recebe o plano',
     'Cada pessoa cuidadora acompanha 1 ou mais pessoas',
-    'Ou sua empresa envia os check-ups direto aos clientes',
-    'Só começa com o aceite de quem é cuidado no WhatsApp',
+    'Ou sua equipe envia os check-ups direto aos clientes',
+    'Só começa com o aceite de quem é cuidado',
     'Painel de adesão e relatórios para a empresa',
   ],
 } as const;
