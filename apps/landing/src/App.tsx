@@ -1,5 +1,6 @@
 import { BUSINESS_PLAN, EMERGENCY, PLANS, demoAccount, formatPrice, loadAccount, onAccountChange, parseRoute, routeHash, type Account, type Route } from '@eu-cuido/core';
 import { useEffect, useState } from 'react';
+import { Logo } from './components/Logo';
 import { RichText } from './components/RichText';
 import { AccountPage } from './AccountPage';
 import { BusinessPage } from './BusinessPage';
@@ -74,9 +75,7 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
     <>
       <header className="site-header">
         <a href="#top" className="brand">
-          <span className="brand-mark" aria-hidden>
-            💚
-          </span>{' '}
+          <Logo size={34} className="brand-logo" />
           Eu Cuido
         </a>
         <nav aria-label="Principal">
@@ -395,7 +394,7 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
 
       <footer className="site-footer">
         <p>
-          💚 Eu Cuido · Protótipo acadêmico, MBA FIAP · <a href="simulador/">Simulador de conversa</a>
+          <Logo size={20} className="footer-logo" /> Eu Cuido · Protótipo acadêmico, MBA FIAP · <a href="simulador/">Simulador de conversa</a>
         </p>
       </footer>
     </>
@@ -476,7 +475,9 @@ function HeroPhone() {
   return (
     <div className="hero-phone" aria-hidden>
       <div className="hp-header">
-        <span className="hp-avatar">💚</span>
+        <span className="hp-avatar">
+          <Logo size={26} />
+        </span>
         <span>
           <strong>Eu Cuido</strong>
           <small>conta verificada</small>

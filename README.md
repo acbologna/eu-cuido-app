@@ -60,6 +60,8 @@ specs/002-simulador-whatsapp/           spec, plan, data-model, contracts, quick
 specs/003-pagina-cadastro/              spec, tasks (cadastro em página própria)
 specs/004-layout-plano-business/        spec, tasks (apresentação, dados oficiais e plano Business)
 specs/005-business-beneficio/           spec, tasks (Business como benefício para pessoas cuidadoras)
+specs/006-logo/                         spec, tasks (logo de coração com sorriso)
+brand/                                  logo oficial (SVG) e notas da marca
 ```
 
 Para usar os comandos `/speckit.*` no seu agente, instale o CLI e inicialize no repositório (mantém os arquivos acima):

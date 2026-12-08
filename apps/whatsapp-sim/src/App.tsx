@@ -20,6 +20,7 @@ import {
   type SimState,
 } from '@eu-cuido/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Logo } from './components/Logo';
 import { Phone } from './components/Phone';
 import { initialState, SCENARIOS, type Scenario } from './scenarios';
 
@@ -169,7 +170,7 @@ export function App() {
       <header className="sim-header">
         <div>
           <a className="back-link" href="../">
-            ← Eu Cuido
+            ← <Logo size={22} className="back-logo" /> Eu Cuido
           </a>
           <h1>Simulador de conversa</h1>
           <p className="muted small">
