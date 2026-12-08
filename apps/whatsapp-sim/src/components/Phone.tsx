@@ -1,5 +1,6 @@
 import type { ChatMessage, QuickReplyAction } from '@eu-cuido/core';
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { Logo } from './Logo';
 import { RichText } from './RichText';
 
 interface Props {
@@ -59,7 +60,7 @@ export function Phone({ owner, title, subtitle, messages, now, onButton, onSend,
             ←
           </span>
           <span className="chat-avatar" aria-hidden>
-            💚
+            <Logo size={28} />
           </span>
           <span className="chat-title">
             <strong>

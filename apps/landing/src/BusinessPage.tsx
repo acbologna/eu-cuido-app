@@ -17,6 +17,7 @@ import {
   type Errors,
 } from '@eu-cuido/core';
 import { useState, type FormEvent } from 'react';
+import { Logo } from './components/Logo';
 import { Field } from './components/Fields';
 
 interface Props {
@@ -100,10 +101,7 @@ export function BusinessPage({ onGoHome }: Props) {
     <>
       <header className="site-header">
         <button type="button" className="brand brand-button" onClick={onGoHome}>
-          <span className="brand-mark" aria-hidden>
-            💚
-          </span>{' '}
-          Eu Cuido <span className="brand-tag">Business</span>
+          <Logo size={64} className="brand-logo" alt="Eu Cuido" /> <span className="brand-tag">Business</span>
         </button>
         <button type="button" className="btn ghost small push-right" onClick={onGoHome}>
           ← Voltar ao início
@@ -350,7 +348,8 @@ export function BusinessPage({ onGoHome }: Props) {
       </main>
 
       <footer className="site-footer">
-        <p>💚 Eu Cuido · Protótipo acadêmico, MBA FIAP</p>
+        <p>
+          <Logo size={48} className="footer-logo" alt="Eu Cuido" /> Protótipo acadêmico, MBA FIAP</p>
       </footer>
     </>
   );

@@ -1225,3 +1225,28 @@ main > section.business-leads {
   margin: 0 0 4px;
   font-size: 0.92rem;
 }
+
+/* ------------------------------------------------ logo */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.site-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.footer-logo {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@media (max-width: 720px) {
+  .brand-logo {
+    width: 52px;
+    height: auto;
+  }
+}

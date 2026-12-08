@@ -360,7 +360,7 @@ function sendDailySummary(s: SimState, at: number) {
   const incs = s.incidents.filter((i) => i.abertoEm >= dayStart.getTime() && i.abertoEm <= at);
   const nome = s.account.pessoa.apelido;
   const linhaCheckins = doDia.length === 0 ? (s.pausaAtiva ? 'Modo pausa ativo.' : 'Sem check-ins hoje.') : `Respondeu ${resp} de ${doDia.length} check-in(s).`;
-  const linhaInc = incs.length ? `\n${incs.length} alerta(s) hoje: ${incs.map((i) => (i.status === 'aberto' ? 'em aberto' : i.classificacao === 'falso' ? 'estava bem' : 'precisou de ajuda')).join(', ')}.` : '\nNenhum alerta hoje. 💚';
+  const linhaInc = incs.length ? `\n${incs.length} alerta(s) hoje: ${incs.map((i) => (i.status === 'aberto' ? 'em aberto' : i.classificacao === 'falso' ? 'estava bem' : 'precisou de ajuda')).join(', ')}.` : '\nNenhum alerta hoje. ❤️';
   for (const c of s.account.rede.filter((x) => x.recebeResumo)) {
     push(s, { chatId: c.id, from: 'bot', text: `📋 Resumo de hoje, ${first(c.nome)}: ${nome}. ${linhaCheckins}${linhaInc}`, at });
   }
@@ -602,7 +602,7 @@ export function respond(state: SimState, action: QuickReplyAction, chatId: strin
   const msg = opts.messageId ? s.messages.find((m) => m.id === opts.messageId) : undefined;
   const inc = (msg?.incidentId && s.incidents.find((i) => i.id === msg.incidentId)) || openIncident(s);
   if (!inc || inc.status !== 'aberto') {
-    push(s, { chatId, from: 'bot', text: `Obrigado, ${first(contact.nome)}. Esse alerta já foi encerrado. 💚`, at });
+    push(s, { chatId, from: 'bot', text: `Obrigado, ${first(contact.nome)}. Esse alerta já foi encerrado. ❤️`, at });
     return s;
   }
   inc.primeiraConfirmacaoHumanaEm ??= at;
@@ -663,7 +663,7 @@ export function sendText(state: SimState, text: string, chatId: string = PERSON_
     const t = trimmed.toLowerCase();
     const action: QuickReplyAction | null = /tudo bem|esta bem|está bem|falei/.test(t) ? 'tudo-bem' : /ligar|ligo/.test(t) ? 'vou-ligar' : null;
     if (action && openIncident(s)) return respond(state, action, chatId, { userText: trimmed });
-    push(s, { chatId, from: 'bot', text: 'Mensagem recebida. Para alertas, use os botões da mensagem. 💚', at: s.now });
+    push(s, { chatId, from: 'bot', text: 'Mensagem recebida. Para alertas, use os botões da mensagem. ❤️', at: s.now });
     return s;
   }
 

@@ -67,17 +67,17 @@ export function inviteMessage(acc: Account): string {
 
 export function inviteAcceptedReply(acc: Account): string {
   const freq = acc.checkin.frequencia === 'atencao' ? 'só quando for preciso' : `às ${acc.checkin.horarios.join(' e às ')}`;
-  return `Que bom, ${nomeDe(acc)}! 💚 Vou passar aqui ${freq}. Para responder é só tocar em um botão. Se precisar de ajuda a qualquer hora, escreva *AJUDA*.`;
+  return `Que bom, ${nomeDe(acc)}! ❤️ Vou passar aqui ${freq}. Para responder é só tocar em um botão. Se precisar de ajuda a qualquer hora, escreva *AJUDA*.`;
 }
 
 export function inviteDeclinedReply(): string {
-  return 'Tudo bem, sem problema. Não vou enviar mensagens. Se mudar de ideia, escreva *ACEITO*. 💚';
+  return 'Tudo bem, sem problema. Não vou enviar mensagens. Se mudar de ideia, escreva *ACEITO*. ❤️';
 }
 
 const CHECKIN_VARIANTS = [
   (s: string, n: string) => `${s}, ${n}! Passando para saber: está tudo bem por aí?`,
   (s: string, n: string) => `${s}, ${n}! Como você está hoje? 🌼`,
-  (_s: string, n: string) => `Oi, ${n}! Só um toque para saber se está tudo certo. 💚`,
+  (_s: string, n: string) => `Oi, ${n}! Só um toque para saber se está tudo certo. ❤️`,
   (s: string, n: string) => `${s}, ${n}! Tudo tranquilo por aí?`,
 ];
 
@@ -101,7 +101,7 @@ export function wellReply(acc: Account): string {
 }
 
 export function wellLateReply(acc: Account): string {
-  return `Que alívio, ${nomeDe(acc)}! 💚 Avisei sua família que está tudo bem.`;
+  return `Que alívio, ${nomeDe(acc)}! ❤️ Avisei sua família que está tudo bem.`;
 }
 
 export function helpReplyToPerson(acc: Account): string {
@@ -112,7 +112,7 @@ export function helpReplyToPerson(acc: Account): string {
 }
 
 export function optOutReply(): string {
-  return 'Pronto, parei de enviar mensagens e avisei sua família. Se quiser voltar, escreva *ACEITO*. 💚';
+  return 'Pronto, parei de enviar mensagens e avisei sua família. Se quiser voltar, escreva *ACEITO*. ❤️';
 }
 
 export function menuReply(acc: Account): string {
@@ -120,7 +120,7 @@ export function menuReply(acc: Account): string {
 }
 
 export function noOpenCheckinReply(acc: Account): string {
-  return `Obrigado, ${nomeDe(acc)}! 💚 Não tem nenhuma pergunta pendente agora.`;
+  return `Obrigado, ${nomeDe(acc)}! ❤️ Não tem nenhuma pergunta pendente agora.`;
 }
 
 export function reminderMessage(r: Reminder, acc: Account): string {
@@ -136,7 +136,7 @@ export function pauseNotice(acc: Account, fim: number, motivo: string): string {
 }
 
 export function pauseEndedNotice(acc: Account): string {
-  return `▶️ ${nomeDe(acc)}, o modo pausa terminou. Volto a passar aqui nos horários combinados. 💚`;
+  return `▶️ ${nomeDe(acc)}, o modo pausa terminou. Volto a passar aqui nos horários combinados. ❤️`;
 }
 
 // ------------------------------------------------------------- rede de apoio
@@ -182,7 +182,7 @@ export function closedByContactNotice(acc: Account, c: Contact, quem: string, re
 }
 
 export function closedThanksReply(c: Contact, real: boolean): string {
-  return real ? `Obrigado, ${first(c.nome)}. Registramos o incidente como real e avisamos a rede. Força! ❤️` : `Obrigado, ${first(c.nome)}! Registramos e avisamos a rede. 💚`;
+  return real ? `Obrigado, ${first(c.nome)}. Registramos o incidente como real e avisamos a rede. Força! ❤️` : `Obrigado, ${first(c.nome)}! Registramos e avisamos a rede. ❤️`;
 }
 
 export function escalateNextReply(c: Contact, proximo?: Contact): string {

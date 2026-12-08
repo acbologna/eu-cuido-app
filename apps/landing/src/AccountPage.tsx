@@ -1,5 +1,6 @@
 import { clearAccount, demoAccount, emptyAccount, formatPrice, planById, saveAccount, type Account, type Route } from '@eu-cuido/core';
 import { useState } from 'react';
+import { Logo } from './components/Logo';
 import { Dashboard } from './components/Dashboard';
 import { Signup } from './components/Signup';
 
@@ -56,10 +57,7 @@ export function AccountPage({ route, account, onAccountChange, onGoHome, onShowP
     <>
       <header className="site-header">
         <button type="button" className="brand brand-button" onClick={leave}>
-          <span className="brand-mark" aria-hidden>
-            💚
-          </span>{' '}
-          Eu Cuido
+          <Logo size={64} className="brand-logo" alt="Eu Cuido" />
         </button>
         <button type="button" className="btn ghost small push-right" onClick={leave}>
           ← Voltar ao início
@@ -102,7 +100,8 @@ export function AccountPage({ route, account, onAccountChange, onGoHome, onShowP
       </main>
 
       <footer className="site-footer">
-        <p>💚 Eu Cuido · Protótipo acadêmico, MBA FIAP</p>
+        <p>
+          <Logo size={48} className="footer-logo" alt="Eu Cuido" /> Protótipo acadêmico, MBA FIAP</p>
       </footer>
     </>
   );

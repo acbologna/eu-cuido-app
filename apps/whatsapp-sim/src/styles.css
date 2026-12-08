@@ -559,3 +559,11 @@ h2 {
 .log-checkin-respondido strong {
   color: var(--brand);
 }
+
+.logo {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.back-logo {
+  vertical-align: middle;
+}
