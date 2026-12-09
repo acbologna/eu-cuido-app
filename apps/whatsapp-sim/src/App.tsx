@@ -170,7 +170,7 @@ export function App() {
       <header className="sim-header">
         <div>
           <a className="back-link" href="../">
-            ← <Logo size={52} className="back-logo" alt="Voltar ao Eu Cuido" />
+            ← <Logo height={36} className="back-logo" alt="Voltar ao Eu Cuido" />
           </a>
           <h1>Simulador de conversa</h1>
           <p className="muted small">

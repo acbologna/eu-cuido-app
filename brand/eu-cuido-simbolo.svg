@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Eu Cuido"><title>Eu Cuido</title>
+  <circle cx="60" cy="30" r="17" fill="#0E5B4B"/>
+  <circle cx="140" cy="30" r="17" fill="#7BC043"/>
+  <path d="M84 66 C 66 52, 28 54, 26 92 C 24 128, 66 158, 100 184" fill="none" stroke="#0E5B4B" stroke-width="24" stroke-linecap="round"/>
+  <path d="M116 66 C 134 52, 172 54, 174 92 C 176 128, 134 158, 100 184" fill="none" stroke="#7BC043" stroke-width="24" stroke-linecap="round"/>
+  <path d="M64 112 L100 82 L136 112" fill="none" stroke="#0E5B4B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#0E5B4B"><rect x="88" y="110" width="11" height="11" rx="2"/><rect x="101" y="110" width="11" height="11" rx="2"/><rect x="88" y="123" width="11" height="11" rx="2"/><rect x="101" y="123" width="11" height="11" rx="2"/></g>
+</svg>

@@ -1246,7 +1246,7 @@ main > section.business-leads {
 }
 @media (max-width: 720px) {
   .brand-logo {
-    width: 52px;
-    height: auto;
+    height: 40px;
+    width: auto;
   }
 }

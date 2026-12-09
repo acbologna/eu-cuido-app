@@ -60,7 +60,7 @@ export function Phone({ owner, title, subtitle, messages, now, onButton, onSend,
             ←
           </span>
           <span className="chat-avatar" aria-hidden>
-            <Logo size={28} />
+            <Logo height={28} variant="simbolo" theme="claro" />
           </span>
           <span className="chat-title">
             <strong>
