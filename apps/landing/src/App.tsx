@@ -75,7 +75,7 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
     <>
       <header className="site-header">
         <a href="#top" className="brand">
-          <Logo size={64} className="brand-logo" alt="Eu Cuido" />
+          <Logo height={48} className="brand-logo" alt="Eu Cuido" />
         </a>
         <nav aria-label="Principal">
           <a href="#como-funciona">Como funciona</a>
@@ -393,7 +393,7 @@ function Landing({ account, notice, onDismissNotice }: LandingProps) {
 
       <footer className="site-footer">
         <p>
-          <Logo size={48} className="footer-logo" alt="Eu Cuido" /> Protótipo acadêmico, MBA FIAP · <a href="simulador/">Simulador de conversa</a>
+          <Logo height={28} className="footer-logo" alt="Eu Cuido" /> Protótipo acadêmico, MBA FIAP · <a href="simulador/">Simulador de conversa</a>
         </p>
       </footer>
     </>
@@ -475,7 +475,7 @@ function HeroPhone() {
     <div className="hero-phone" aria-hidden>
       <div className="hp-header">
         <span className="hp-avatar">
-          <Logo size={26} />
+          <Logo height={26} variant="simbolo" theme="claro" />
         </span>
         <span>
           <strong>Eu Cuido</strong>
